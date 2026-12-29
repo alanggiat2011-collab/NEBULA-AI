@@ -738,10 +738,10 @@ export default {
       Object.entries(cors).forEach(([k, v]) => headers.set(k, v));
       return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
     } catch (error) {
-      const status = Number(error && error.status) || 500;
-      const message = status >= 500 ? (String(error && error.message || "Server error").includes("Supabase") || String(error && error.message || "").includes("chưa được cấu hình") ? error.message : "Máy chủ gặp lỗi. Vui lòng thử lại sau.") : error.message;
-      const response = json({ success: false, message }, status, cors);
-      return response;
+  const status = Number(error && error.status) || 500;
+  const message = String(error && error.message || error || "Server error");
+  const response = json({ success: false, message }, status, cors);
+  return response;
     }
   }
 };
