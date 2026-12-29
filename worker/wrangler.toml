@@ -1,0 +1,21 @@
+name = "nebula-ai-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Private object storage runs through Supabase Storage. No Cloudflare R2 binding or bucket is used.
+SUPABASE_STORAGE_BUCKET = "nebula-files"
+
+# Current Gemini models; Admin can set the default and users can choose from this allow-list.
+GEMINI_MODEL = "gemini-helium"
+GEMINI_ALLOWED_MODELS = "gemini-helium,gemini-4-hydrogen,gemini-4-neon,gemini-4-carbon,gemini-4-argon,gemini-3.8-flash,gemini-3.5-flash-lite"
+GEMINI_THINKING_ENABLED = "true"
+GETKEY_TOKEN_DAYS = "1"
+GETKEY_GEMINI_ENABLED = "false"
+ALLOWED_ORIGINS = "https://nebula-admin.pages.dev,https://nebula-getkey.pages.dev,https://nebula-store.pages.dev"
+
+# Add these in Worker Settings -> Variables and Secrets as encrypted Secrets, never here:
+# SUPABASE_URL, SUPABASE_SECRET_KEY (preferred; sb_secret_...), GEMINI_API_KEY,
+# ADMIN_BOOTSTRAP_KEY, ADMIN_JWT_SECRET. Legacy SUPABASE_SERVICE_ROLE_KEY is also accepted.
+# Optional: PAYMENT_WEBHOOK_SECRET. Do not put secret values in this file.

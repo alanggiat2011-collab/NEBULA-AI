@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local development only. Never commit real values.
+SUPABASE_URL="https://YOUR_PROJECT.supabase.co"
+SUPABASE_SECRET_KEY="sb_secret_YOUR_SECRET_KEY"
+# Legacy alternative if your project only has the old JWT service_role key:
+# SUPABASE_SERVICE_ROLE_KEY="YOUR_LEGACY_SERVICE_ROLE_KEY"
+GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
+ADMIN_BOOTSTRAP_KEY="GENERATE_A_LONG_RANDOM_BOOTSTRAP_SECRET"
+ADMIN_JWT_SECRET="GENERATE_A_DIFFERENT_LONG_RANDOM_JWT_SECRET"

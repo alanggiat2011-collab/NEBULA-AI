@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg">
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="NEBULA AI" android:textColor="@color/text" android:textSize="26sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tvAccount" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="5dp" android:text="Tài khoản đã xác thực" android:textColor="@color/text_sub" android:textSize="13sp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="18dp" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="18dp">
+                <TextView android:text="TRẠNG THÁI MÁY CHỦ" style="@style/Label" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/tvStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="7dp" android:text="Đang kiểm tra…" android:textColor="@color/text" android:textSize="15sp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp"
+                    android:text="Quyền AI và thời hạn token được xác minh an toàn tại máy chủ." android:textColor="@color/text_sub" android:textSize="12sp" />
+            </LinearLayout>
+            <Button android:id="@+id/btnStart" style="@style/BtnPrimary" android:layout_width="match_parent" android:layout_height="56dp"
+                android:layout_marginTop="18dp" android:text="Mở trợ lý màn hình nổi" />
+            <Switch android:id="@+id/swFloating" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:minHeight="52dp" android:text="Bật nút nổi hỗ trợ học tập" android:textColor="@color/text" />
+            <Button android:id="@+id/btnChat" style="@style/BtnSecondary" android:layout_width="match_parent" android:layout_height="48dp"
+                android:layout_marginTop="10dp" android:text="AI Chat" />
+            <Button android:id="@+id/btnFiles" style="@style/BtnSecondary" android:layout_width="match_parent" android:layout_height="48dp"
+                android:layout_marginTop="8dp" android:text="Tệp của tôi" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+                <Button android:id="@+id/btnHistory" style="@style/BtnSecondary" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginEnd="5dp" android:text="Lịch sử" />
+                <Button android:id="@+id/btnSettings" style="@style/BtnSecondary" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginStart="5dp" android:text="Cài đặt" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>
