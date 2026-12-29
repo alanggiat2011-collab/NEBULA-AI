@@ -108,6 +108,21 @@ async function requireUser(request, env) {
 }
 
 async function requireGemini(request, env) {
+  export default {
+  async fetch(request, env) {
+    console.log("SUPABASE_CONFIG_CHECK", {
+      hasUrl: Boolean(String(env.SUPABASE_URL || "").trim()),
+      hasSecretKey: Boolean(supabaseServerKey(env)),
+      urlHost: (() => {
+        try {
+          return new URL(env.SUPABASE_URL).host;
+        } catch {
+          return "INVALID_OR_EMPTY";
+        }
+      })()
+    });
+
+    const cors = corsHeaders(request, env);
   const user = await requireUser(request, env);
   if (!user.account.gemini_enabled || !user.token.gemini_enabled) {
     throw Object.assign(new Error("Tài khoản hoặc token chưa được Admin cấp quyền sử dụng AI."), { status: 403 });
