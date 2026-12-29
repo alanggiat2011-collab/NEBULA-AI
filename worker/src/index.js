@@ -116,7 +116,7 @@ async function requireGemini(request, env) {
   return user;
 }
 
-async function hashPassword(password, saltBytes = undefined, iterations = 210000) {
+async function hashPassword(password, saltBytes = undefined, iterations = 100000) {
   const salt = saltBytes || crypto.getRandomValues(new Uint8Array(16));
   const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
   const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations, hash: "SHA-256" }, key, 256);
