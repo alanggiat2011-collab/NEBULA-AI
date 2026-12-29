@@ -703,7 +703,7 @@ export default {
     const url = new URL(request.url);
     try {
       let response;
-      if (url.pathname === "/health" && request.method === "GET") response = json({ success: true, service: "nebula-ai-api", status: "online", version: "1.0.0" });
+      if (url.pathname === "/health" && request.method === "GET") response = json({ success: true, service: "nebula-ai-api", status: "online", version: "4.1.0" });
       else if (url.pathname === "/auth/verify" && request.method === "POST") response = await handleAuthVerify(request, env);
       else if (url.pathname.startsWith("/admin/")) response = await adminRoute(request, env, url);
       else if (url.pathname.startsWith("/store/")) response = await storeRoute(request, env, url);
