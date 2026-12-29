@@ -108,21 +108,6 @@ async function requireUser(request, env) {
 }
 
 async function requireGemini(request, env) {
-  export default {
-  async fetch(request, env) {
-    console.log("SUPABASE_CONFIG_CHECK", {
-      hasUrl: Boolean(String(env.SUPABASE_URL || "").trim()),
-      hasSecretKey: Boolean(supabaseServerKey(env)),
-      urlHost: (() => {
-        try {
-          return new URL(env.SUPABASE_URL).host;
-        } catch {
-          return "INVALID_OR_EMPTY";
-        }
-      })()
-    });
-
-    const cors = corsHeaders(request, env);
   const user = await requireUser(request, env);
   if (!user.account.gemini_enabled || !user.token.gemini_enabled) {
     throw Object.assign(new Error("Tài khoản hoặc token chưa được Admin cấp quyền sử dụng AI."), { status: 403 });
@@ -384,7 +369,7 @@ async function handleFiles(request, env, user, url) {
     try { const raw = atob(base64); if (raw.length > MAX_FILE_BYTES) throw new Error("large"); binary = Uint8Array.from(raw, c => c.charCodeAt(0)); }
     catch { throw Object.assign(new Error("Dữ liệu tệp không hợp lệ hoặc vượt 5 MB."), { status: 400 }); }
     const id = crypto.randomUUID();
-    // Private object path: every account has its own folder and every upload gets a random id.
+        // Private object path: every account has its own folder and every upload gets a random id.
     const key = user.account.id + "/" + id + "/" + name;
     await storageUpload(env, key, binary, mime);
     try {
@@ -642,7 +627,7 @@ async function storeRoute(request, env, url) {
     const products = await db(env, "nebula_products?id=eq." + order.product_id + "&select=token_days,token_gemini_enabled");
     const product = products && products[0] ? products[0] : { token_days: 30, token_gemini_enabled: false };
     const issued = await createToken(env, order.account_id, "paid", product.token_days, !!product.token_gemini_enabled);
-    await db(env, "nebula_orders?id=eq." + order.id, "PATCH", { token_id: issued.record && issued.record.id }, { prefer: "return=minimal" });
+        await db(env, "nebula_orders?id=eq." + order.id, "PATCH", { token_id: issued.record && issued.record.id }, { prefer: "return=minimal" });
     return json({ success: true, token: issued.token, expires_at: issued.record && issued.record.expires_at, message: "Đã phát hành token. Hãy sao chép và lưu ở nơi an toàn." });
   }
   return json({ success: false, message: "Không tìm thấy Store API." }, 404);
@@ -713,6 +698,18 @@ async function handleHistory(request, env, user, url) {
 
 export default {
   async fetch(request, env) {
+    console.log("SUPABASE_CONFIG_CHECK", {
+      hasUrl: Boolean(String(env.SUPABASE_URL || "").trim()),
+      hasSecretKey: Boolean(supabaseServerKey(env)),
+      urlHost: (() => {
+        try {
+          return new URL(env.SUPABASE_URL).host;
+        } catch {
+          return "INVALID_OR_EMPTY";
+        }
+      })()
+    });
+
     const cors = corsHeaders(request, env);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     const url = new URL(request.url);
@@ -748,3 +745,4 @@ export default {
     }
   }
 };
+ 
